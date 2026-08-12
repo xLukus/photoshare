@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: photoshare
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: photoshare
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+volumes:
+  pgdata:

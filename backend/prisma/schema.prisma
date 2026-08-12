@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserType {
+  Admin //me can edit roles 
+  Editor //creating galleries 
+  Retoucher //can see the galleries but cannot edit them 
+}
+
+enum GalleryLinkType {
+  Downloadable
+  Visible
+}
+
+//to view galleris client doesnt need to register
+model User {
+  id               String        @id @default(uuid())
+  email            String        @unique
+  passwordHash     String
+  type             UserType
+  createdAt        DateTime      @default(now())
+  createdGalleries Gallery[]
+  galleryLinks     GalleryLink[]
+  userSession      Session[]
+}
+
+model Gallery {
+  id          String        @id @default(uuid())
+  title       String
+  shotOn      DateTime
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  galleryLink GalleryLink[]
+  createdById String
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  photo       Photo[]
+
+  //do we keep picture sin our databse or use cloud ? if we keep picture sthne we ned to have the pciture sin an array
+  @@index([createdById, publishedAt])
+}
+
+model GalleryLink {
+  id           String          @id @default(uuid())
+  belongsToId  String
+  belongsTo    Gallery         @relation(fields: [belongsToId], references: [id])
+  typeOfLink   GalleryLinkType @default(Visible) //if startExpiry then add valid for because i may be working on the galley for a few days and dont want to send that to the client 
+  expiresAt    DateTime // createdAt + validFor is expiration date
+  createdAt    DateTime        @default(now()) // the link for validlity
+  createdById  String
+  createdBy    User            @relation(fields: [createdById], references: [id])
+  hashedToken  String          @unique
+  revokedAt    DateTime?
+  clientEmail  String
+  canComment   Boolean         @default(true)
+  passwordHash String?
+  lastSeenAt   DateTime?
+
+  @@index([belongsToId])
+}
+
+model Session {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(references: [id], fields: [userId])
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  @@index([userId])
+}
+
+model Photo {
+  id         String   @id @default(uuid())
+  galleryId  String
+  gallery    Gallery  @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+  storageKey String   @unique
+  filename   String
+  position   Int
+  createdAt  DateTime @default(now())
+
+  @@index([galleryId, position])
+}
