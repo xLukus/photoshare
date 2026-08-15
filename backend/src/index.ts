@@ -1,0 +1,20 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import "dotenv/config.js";
+import authRoutes from "./routes/auth.js";
+import { errorHandler } from "./middleware/errors.js";
+import { resolveActor } from "./middleware/actor.js";
+import galleryRoutes from "./routes/galleries.js";
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.use(resolveActor);
+const port = process.env.PORT;
+
+app.use("/api/auth", authRoutes);
+app.use("/api/galleries", galleryRoutes);
+app.use(errorHandler);
+
+app.listen(port, () => {
+  console.log("Listening to port");
+});

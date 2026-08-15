@@ -92,3 +92,16 @@ model Photo {
 
   @@index([galleryId, position])
 }
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorType  String // "staff" | "client"
+  actorId    String
+  action     String // "gallery.published"
+  targetType String // "Gallery"
+  targetId   String
+  createdAt  DateTime @default(now())
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
+}

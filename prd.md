@@ -1,7 +1,7 @@
 Photoshare API — Route Specification
 Conventions
 
-Base path /api. JSON in, JSON out.
+Base path /api. JSON in, JSON out.  
 
 Errors always { error: { code, message } }. Codes: UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION, CONFLICT, EXPIRED, RATE_LIMITED.
 

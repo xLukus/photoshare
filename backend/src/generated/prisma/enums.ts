@@ -9,7 +9,18 @@
 * 🟢 You can import this file directly.
 */
 
+export const UserType = {
+  Admin: 'Admin',
+  Editor: 'Editor',
+  Retoucher: 'Retoucher'
+} as const
+
+export type UserType = (typeof UserType)[keyof typeof UserType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const GalleryLinkType = {
+  Downloadable: 'Downloadable',
+  Visible: 'Visible'
+} as const
+
+export type GalleryLinkType = (typeof GalleryLinkType)[keyof typeof GalleryLinkType]
