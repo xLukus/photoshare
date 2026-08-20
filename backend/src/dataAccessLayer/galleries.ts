@@ -24,12 +24,6 @@ export async function createGallery(
   data: { name: string; shotOn: Date },
 ) {
   const staff = requireRole(actor, "Admin", "Editor");
-  //   if (!data.name || !data.shotOn) {
-  //     throw new AppError(400, "VALIDATION", "Name and date are required");
-  //   }
-  //   if (data.shotOn > new Date()) {
-  //     throw new AppError(400, "VALIDATION", "Can't be shot on in the future");
-  //   }
   return prisma.$transaction(async (tx) => {
     let gallery = await tx.gallery.create({
       data: {

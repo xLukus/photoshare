@@ -4,6 +4,7 @@ import "dotenv/config.js";
 import authRoutes from "./routes/auth.js";
 import { errorHandler } from "./middleware/errors.js";
 import { resolveActor } from "./middleware/actor.js";
+import photoRoutes from "./routes/photos.js";
 import galleryRoutes from "./routes/galleries.js";
 const app = express();
 app.use(express.json());
@@ -13,6 +14,7 @@ const port = process.env.PORT;
 
 app.use("/api/auth", authRoutes);
 app.use("/api/galleries", galleryRoutes);
+app.use("/api", photoRoutes);
 app.use(errorHandler);
 
 app.listen(port, () => {

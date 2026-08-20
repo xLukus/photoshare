@@ -1,0 +1,13 @@
+16.08.2026
+od eden buffer u /images.ts ni vrne 3 , thumbnail photo so re resized so sharp
+preview isto so sharp i originalnio . 
+
+u signedUrls zimame photo id / preview /expiry time 
+i taka ke napraveme link do tamo za da ne moze sekoj da ode do slikite
+
+u storage.ts zapisuvame sliki momentalno lcoall zatoa go zimame url root path Join key za ako otideme na cloud
+da ne treba da se menja root path sekade
+
+
+u galleries fale frontend logikata oti jas kazah da mi dade samo design a jas ke se pogrizam za fetch i za
+states
