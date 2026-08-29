@@ -1,9 +1,14 @@
+import { Gallery } from "@/app/types/api";
 import Link from "next/link";
-
+import { cookies } from "next/headers";
 export default async function GalleriesPage() {
   // const galleries = await serverFetch("/api/galleries");
-  const galleries: any[] = [];
-
+  const res = await fetch(`${process.env.API_URL}/api/galleries`, {
+    headers: { cookie: (await cookies()).toString() },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error("Failed to load galleries");
+  const { galleries } = (await res.json()) as { galleries: Gallery[] };
   return (
     <main className="min-h-screen bg-neutral-950">
       <div className="mx-auto max-w-7xl px-6 py-12">

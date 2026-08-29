@@ -5,8 +5,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function NewGalleryPage() {
-  const [name, setName] = useState("");
-  const [date, setDate] = useState("");
+  const [name, setName] = useState<string>("");
+  const [shotOn, setShotOn] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -14,19 +14,21 @@ export default function NewGalleryPage() {
     e.preventDefault();
     setError(null);
     setLoading(true);
-    const res = await fetch("/api/galleries/new", {
+    const res = await fetch("/api/galleries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({ name, date }),
+      body: JSON.stringify({ name, shotOn }),
     });
-    console.log(res);
     setLoading(false);
     if (!res.ok) {
       const data = await res.json().catch(() => null);
       setError(data?.error?.message ?? "Something went wrong");
       return;
     }
+    const { gallery } = await res.json();
+    router.push(`/galleries/${gallery.id}`);
+    router.refresh();
   }
   return (
     <main className="min-h-screen bg-neutral-950">
@@ -67,8 +69,8 @@ export default function NewGalleryPage() {
             </label>
             <input
               type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
+              value={shotOn}
+              onChange={(e) => setShotOn(e.target.value)}
               required
               className="mt-2 w-full rounded-lg border border-white/10 bg-white/0.03 px-3 py-2.5 text-sm text-white outline-none transition-colors  focus:border-white/25"
             />

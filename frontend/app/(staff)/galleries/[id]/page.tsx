@@ -1,17 +1,32 @@
 import Link from "next/link";
-
+import { cookies } from "next/headers";
+import { Gallery } from "@/app/types/api";
+import PhotoUploader from "@/app/components/photoUploader";
+import GalleryActions from "@/app/components/galleryActions";
+import PhotoGrid from "@/app/components/photoGrid";
 export default async function GalleryPage(props: PageProps<"/galleries/[id]">) {
   const { id } = await props.params;
 
   // const gallery = await serverFetch(`/api/galleries/${id}`);
-  const gallery: any = {
-    title: "",
-    shotOn: new Date(),
-    publishedAt: null,
-    photos: [],
-  };
-
-  const photos = gallery.photos ?? [];
+  const res = await fetch(`${process.env.API_URL}/api/galleries/${id}`, {
+    headers: { cookie: (await cookies()).toString() },
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    if (!res.ok) throw new Error("Failed to load gallery");
+  }
+  const { gallery } = (await res.json()) as { gallery: Gallery };
+  const resPhotos = await fetch(
+    `${process.env.API_URL}/api/galleries/${id}/photos`,
+    {
+      headers: { cookie: (await cookies()).toString() },
+      cache: "no-store",
+    },
+  );
+  if (!res.ok) {
+    if (!res.ok) throw new Error("Failed to load photos");
+  }
+  const { photos } = await resPhotos.json();
 
   return (
     <main className="min-h-screen bg-neutral-950">
@@ -49,54 +64,17 @@ export default async function GalleryPage(props: PageProps<"/galleries/[id]">) {
               {photos.length} photos
             </p>
           </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              disabled={photos.length === 0}
-              className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-neutral-950 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {gallery.publishedAt ? "Unpublish" : "Publish"}
-            </button>
-            <button className="rounded-lg border border-white/15 px-4 py-2 text-sm text-neutral-300 transition-colors hover:border-white/30 hover:text-white">
-              Share
-            </button>
-            <button className="rounded-lg border border-red-500/20 px-4 py-2 text-sm text-red-400 transition-colors hover:border-red-500/40 hover:text-red-300">
-              Delete
-            </button>
-          </div>
+          <GalleryActions
+            galleryId={id}
+            galleryTitle={gallery.title}
+            publishedAt={gallery.publishedAt}
+            photoCount={photos.length}
+          />
         </div>
 
         {/* upload — always visible, uploads happen in batches */}
-        <div className="mt-8 rounded-xl border border-dashed border-white/10 bg-white/0.01 p-8 text-center transition-colors hover:border-white/20">
-          <p className="text-sm text-neutral-400">Drop photos here</p>
-          <p className="mt-1 text-xs text-neutral-600">
-            JPEG or PNG · they stay private until you publish
-          </p>
-          <button className="mt-4 rounded-lg border border-white/15 px-4 py-2 text-sm text-neutral-300 transition-colors hover:border-white/30 hover:text-white">
-            Choose files
-          </button>
-        </div>
-
-        {photos.length === 0 ? (
-          <p className="mt-16 text-center text-sm text-neutral-600">
-            No photos in this gallery yet.
-          </p>
-        ) : (
-          <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {photos.map((p: any) => (
-              <li
-                key={p.id}
-                className="group relative aspect-square overflow-hidden rounded-lg bg-white/0.03"
-              >
-                {/* <img src={p.thumbUrl} alt="" className="h-full w-full object-cover" /> */}
-                <div className="absolute inset-0 bg-neutral-950/60 opacity-0 transition-opacity group-hover:opacity-100" />
-                <button className="absolute top-2 right-2 rounded-md bg-neutral-950/80 px-2 py-1 text-[11px] text-neutral-300 opacity-0 transition-opacity group-hover:opacity-100">
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        <PhotoUploader id={gallery.id} />
+        <PhotoGrid galleryId={gallery.id} photos={photos} />
       </div>
     </main>
   );

@@ -24,7 +24,8 @@ router.get("/galleries/:id/photos", async (req: Request, res: Response) => {
   res.json({
     photos: photos.map((p) => ({
       ...p,
-      thumbUrl: `/api/photos/${p.id}/file${signPhotoUrl(p.id, "thumb", 300_000)}`,
+      thumbUrl: `/api/photos/${p.id}/file${signPhotoUrl(p.id, "thumb", 3600_000)}`,
+      previewUrl: `/api/photos/${p.id}/file${signPhotoUrl(p.id, "preview", 3600_000)}`,
     })),
   });
 });

@@ -40,12 +40,15 @@ export default async function Header() {
           >
             Clients
           </a>
-          <a
-            href="/settings"
-            className="text-sm text-neutral-400 transition-colors hover:text-white"
-          >
-            Settings
-          </a>
+
+          {user?.userType === "Admin" && (
+            <Link
+              href="/settings"
+              className="text-sm text-neutral-400 transition-colors hover:text-white"
+            >
+              Settings
+            </Link>
+          )}
         </nav>
         {user ? (
           <div className="flex items-center gap-3">
