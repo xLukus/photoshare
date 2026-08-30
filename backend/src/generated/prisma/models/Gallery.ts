@@ -192,7 +192,7 @@ export type GalleryWhereInput = {
   createdById?: Prisma.StringFilter<"Gallery"> | string
   galleryLink?: Prisma.GalleryLinkListRelationFilter
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  photo?: Prisma.PhotoListRelationFilter
+  photos?: Prisma.PhotoListRelationFilter
 }
 
 export type GalleryOrderByWithRelationInput = {
@@ -204,7 +204,7 @@ export type GalleryOrderByWithRelationInput = {
   createdById?: Prisma.SortOrder
   galleryLink?: Prisma.GalleryLinkOrderByRelationAggregateInput
   createdBy?: Prisma.UserOrderByWithRelationInput
-  photo?: Prisma.PhotoOrderByRelationAggregateInput
+  photos?: Prisma.PhotoOrderByRelationAggregateInput
 }
 
 export type GalleryWhereUniqueInput = Prisma.AtLeast<{
@@ -219,7 +219,7 @@ export type GalleryWhereUniqueInput = Prisma.AtLeast<{
   createdById?: Prisma.StringFilter<"Gallery"> | string
   galleryLink?: Prisma.GalleryLinkListRelationFilter
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  photo?: Prisma.PhotoListRelationFilter
+  photos?: Prisma.PhotoListRelationFilter
 }, "id">
 
 export type GalleryOrderByWithAggregationInput = {
@@ -254,7 +254,7 @@ export type GalleryCreateInput = {
   createdAt?: Date | string
   galleryLink?: Prisma.GalleryLinkCreateNestedManyWithoutBelongsToInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedGalleriesInput
-  photo?: Prisma.PhotoCreateNestedManyWithoutGalleryInput
+  photos?: Prisma.PhotoCreateNestedManyWithoutGalleryInput
 }
 
 export type GalleryUncheckedCreateInput = {
@@ -265,7 +265,7 @@ export type GalleryUncheckedCreateInput = {
   createdAt?: Date | string
   createdById: string
   galleryLink?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutBelongsToInput
-  photo?: Prisma.PhotoUncheckedCreateNestedManyWithoutGalleryInput
+  photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutGalleryInput
 }
 
 export type GalleryUpdateInput = {
@@ -276,7 +276,7 @@ export type GalleryUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   galleryLink?: Prisma.GalleryLinkUpdateManyWithoutBelongsToNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedGalleriesNestedInput
-  photo?: Prisma.PhotoUpdateManyWithoutGalleryNestedInput
+  photos?: Prisma.PhotoUpdateManyWithoutGalleryNestedInput
 }
 
 export type GalleryUncheckedUpdateInput = {
@@ -287,7 +287,7 @@ export type GalleryUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   galleryLink?: Prisma.GalleryLinkUncheckedUpdateManyWithoutBelongsToNestedInput
-  photo?: Prisma.PhotoUncheckedUpdateManyWithoutGalleryNestedInput
+  photos?: Prisma.PhotoUncheckedUpdateManyWithoutGalleryNestedInput
 }
 
 export type GalleryCreateManyInput = {
@@ -418,18 +418,18 @@ export type GalleryUpdateOneRequiredWithoutGalleryLinkNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GalleryUpdateToOneWithWhereWithoutGalleryLinkInput, Prisma.GalleryUpdateWithoutGalleryLinkInput>, Prisma.GalleryUncheckedUpdateWithoutGalleryLinkInput>
 }
 
-export type GalleryCreateNestedOneWithoutPhotoInput = {
-  create?: Prisma.XOR<Prisma.GalleryCreateWithoutPhotoInput, Prisma.GalleryUncheckedCreateWithoutPhotoInput>
-  connectOrCreate?: Prisma.GalleryCreateOrConnectWithoutPhotoInput
+export type GalleryCreateNestedOneWithoutPhotosInput = {
+  create?: Prisma.XOR<Prisma.GalleryCreateWithoutPhotosInput, Prisma.GalleryUncheckedCreateWithoutPhotosInput>
+  connectOrCreate?: Prisma.GalleryCreateOrConnectWithoutPhotosInput
   connect?: Prisma.GalleryWhereUniqueInput
 }
 
-export type GalleryUpdateOneRequiredWithoutPhotoNestedInput = {
-  create?: Prisma.XOR<Prisma.GalleryCreateWithoutPhotoInput, Prisma.GalleryUncheckedCreateWithoutPhotoInput>
-  connectOrCreate?: Prisma.GalleryCreateOrConnectWithoutPhotoInput
-  upsert?: Prisma.GalleryUpsertWithoutPhotoInput
+export type GalleryUpdateOneRequiredWithoutPhotosNestedInput = {
+  create?: Prisma.XOR<Prisma.GalleryCreateWithoutPhotosInput, Prisma.GalleryUncheckedCreateWithoutPhotosInput>
+  connectOrCreate?: Prisma.GalleryCreateOrConnectWithoutPhotosInput
+  upsert?: Prisma.GalleryUpsertWithoutPhotosInput
   connect?: Prisma.GalleryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.GalleryUpdateToOneWithWhereWithoutPhotoInput, Prisma.GalleryUpdateWithoutPhotoInput>, Prisma.GalleryUncheckedUpdateWithoutPhotoInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GalleryUpdateToOneWithWhereWithoutPhotosInput, Prisma.GalleryUpdateWithoutPhotosInput>, Prisma.GalleryUncheckedUpdateWithoutPhotosInput>
 }
 
 export type GalleryCreateWithoutCreatedByInput = {
@@ -439,7 +439,7 @@ export type GalleryCreateWithoutCreatedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   galleryLink?: Prisma.GalleryLinkCreateNestedManyWithoutBelongsToInput
-  photo?: Prisma.PhotoCreateNestedManyWithoutGalleryInput
+  photos?: Prisma.PhotoCreateNestedManyWithoutGalleryInput
 }
 
 export type GalleryUncheckedCreateWithoutCreatedByInput = {
@@ -449,7 +449,7 @@ export type GalleryUncheckedCreateWithoutCreatedByInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   galleryLink?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutBelongsToInput
-  photo?: Prisma.PhotoUncheckedCreateNestedManyWithoutGalleryInput
+  photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutGalleryInput
 }
 
 export type GalleryCreateOrConnectWithoutCreatedByInput = {
@@ -497,7 +497,7 @@ export type GalleryCreateWithoutGalleryLinkInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedGalleriesInput
-  photo?: Prisma.PhotoCreateNestedManyWithoutGalleryInput
+  photos?: Prisma.PhotoCreateNestedManyWithoutGalleryInput
 }
 
 export type GalleryUncheckedCreateWithoutGalleryLinkInput = {
@@ -507,7 +507,7 @@ export type GalleryUncheckedCreateWithoutGalleryLinkInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   createdById: string
-  photo?: Prisma.PhotoUncheckedCreateNestedManyWithoutGalleryInput
+  photos?: Prisma.PhotoUncheckedCreateNestedManyWithoutGalleryInput
 }
 
 export type GalleryCreateOrConnectWithoutGalleryLinkInput = {
@@ -533,7 +533,7 @@ export type GalleryUpdateWithoutGalleryLinkInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedGalleriesNestedInput
-  photo?: Prisma.PhotoUpdateManyWithoutGalleryNestedInput
+  photos?: Prisma.PhotoUpdateManyWithoutGalleryNestedInput
 }
 
 export type GalleryUncheckedUpdateWithoutGalleryLinkInput = {
@@ -543,10 +543,10 @@ export type GalleryUncheckedUpdateWithoutGalleryLinkInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  photo?: Prisma.PhotoUncheckedUpdateManyWithoutGalleryNestedInput
+  photos?: Prisma.PhotoUncheckedUpdateManyWithoutGalleryNestedInput
 }
 
-export type GalleryCreateWithoutPhotoInput = {
+export type GalleryCreateWithoutPhotosInput = {
   id?: string
   title: string
   shotOn: Date | string
@@ -556,7 +556,7 @@ export type GalleryCreateWithoutPhotoInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedGalleriesInput
 }
 
-export type GalleryUncheckedCreateWithoutPhotoInput = {
+export type GalleryUncheckedCreateWithoutPhotosInput = {
   id?: string
   title: string
   shotOn: Date | string
@@ -566,23 +566,23 @@ export type GalleryUncheckedCreateWithoutPhotoInput = {
   galleryLink?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutBelongsToInput
 }
 
-export type GalleryCreateOrConnectWithoutPhotoInput = {
+export type GalleryCreateOrConnectWithoutPhotosInput = {
   where: Prisma.GalleryWhereUniqueInput
-  create: Prisma.XOR<Prisma.GalleryCreateWithoutPhotoInput, Prisma.GalleryUncheckedCreateWithoutPhotoInput>
+  create: Prisma.XOR<Prisma.GalleryCreateWithoutPhotosInput, Prisma.GalleryUncheckedCreateWithoutPhotosInput>
 }
 
-export type GalleryUpsertWithoutPhotoInput = {
-  update: Prisma.XOR<Prisma.GalleryUpdateWithoutPhotoInput, Prisma.GalleryUncheckedUpdateWithoutPhotoInput>
-  create: Prisma.XOR<Prisma.GalleryCreateWithoutPhotoInput, Prisma.GalleryUncheckedCreateWithoutPhotoInput>
+export type GalleryUpsertWithoutPhotosInput = {
+  update: Prisma.XOR<Prisma.GalleryUpdateWithoutPhotosInput, Prisma.GalleryUncheckedUpdateWithoutPhotosInput>
+  create: Prisma.XOR<Prisma.GalleryCreateWithoutPhotosInput, Prisma.GalleryUncheckedCreateWithoutPhotosInput>
   where?: Prisma.GalleryWhereInput
 }
 
-export type GalleryUpdateToOneWithWhereWithoutPhotoInput = {
+export type GalleryUpdateToOneWithWhereWithoutPhotosInput = {
   where?: Prisma.GalleryWhereInput
-  data: Prisma.XOR<Prisma.GalleryUpdateWithoutPhotoInput, Prisma.GalleryUncheckedUpdateWithoutPhotoInput>
+  data: Prisma.XOR<Prisma.GalleryUpdateWithoutPhotosInput, Prisma.GalleryUncheckedUpdateWithoutPhotosInput>
 }
 
-export type GalleryUpdateWithoutPhotoInput = {
+export type GalleryUpdateWithoutPhotosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   shotOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -592,7 +592,7 @@ export type GalleryUpdateWithoutPhotoInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedGalleriesNestedInput
 }
 
-export type GalleryUncheckedUpdateWithoutPhotoInput = {
+export type GalleryUncheckedUpdateWithoutPhotosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   shotOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,7 +617,7 @@ export type GalleryUpdateWithoutCreatedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   galleryLink?: Prisma.GalleryLinkUpdateManyWithoutBelongsToNestedInput
-  photo?: Prisma.PhotoUpdateManyWithoutGalleryNestedInput
+  photos?: Prisma.PhotoUpdateManyWithoutGalleryNestedInput
 }
 
 export type GalleryUncheckedUpdateWithoutCreatedByInput = {
@@ -627,7 +627,7 @@ export type GalleryUncheckedUpdateWithoutCreatedByInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   galleryLink?: Prisma.GalleryLinkUncheckedUpdateManyWithoutBelongsToNestedInput
-  photo?: Prisma.PhotoUncheckedUpdateManyWithoutGalleryNestedInput
+  photos?: Prisma.PhotoUncheckedUpdateManyWithoutGalleryNestedInput
 }
 
 export type GalleryUncheckedUpdateManyWithoutCreatedByInput = {
@@ -645,12 +645,12 @@ export type GalleryUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type GalleryCountOutputType = {
   galleryLink: number
-  photo: number
+  photos: number
 }
 
 export type GalleryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   galleryLink?: boolean | GalleryCountOutputTypeCountGalleryLinkArgs
-  photo?: boolean | GalleryCountOutputTypeCountPhotoArgs
+  photos?: boolean | GalleryCountOutputTypeCountPhotosArgs
 }
 
 /**
@@ -673,7 +673,7 @@ export type GalleryCountOutputTypeCountGalleryLinkArgs<ExtArgs extends runtime.T
 /**
  * GalleryCountOutputType without action
  */
-export type GalleryCountOutputTypeCountPhotoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type GalleryCountOutputTypeCountPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PhotoWhereInput
 }
 
@@ -687,7 +687,7 @@ export type GallerySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdById?: boolean
   galleryLink?: boolean | Prisma.Gallery$galleryLinkArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  photo?: boolean | Prisma.Gallery$photoArgs<ExtArgs>
+  photos?: boolean | Prisma.Gallery$photosArgs<ExtArgs>
   _count?: boolean | Prisma.GalleryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gallery"]>
 
@@ -724,7 +724,7 @@ export type GalleryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type GalleryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   galleryLink?: boolean | Prisma.Gallery$galleryLinkArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  photo?: boolean | Prisma.Gallery$photoArgs<ExtArgs>
+  photos?: boolean | Prisma.Gallery$photosArgs<ExtArgs>
   _count?: boolean | Prisma.GalleryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GalleryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -739,7 +739,7 @@ export type $GalleryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     galleryLink: Prisma.$GalleryLinkPayload<ExtArgs>[]
     createdBy: Prisma.$UserPayload<ExtArgs>
-    photo: Prisma.$PhotoPayload<ExtArgs>[]
+    photos: Prisma.$PhotoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1144,7 +1144,7 @@ export interface Prisma__GalleryClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   galleryLink<T extends Prisma.Gallery$galleryLinkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Gallery$galleryLinkArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GalleryLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  photo<T extends Prisma.Gallery$photoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Gallery$photoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  photos<T extends Prisma.Gallery$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Gallery$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1605,9 +1605,9 @@ export type Gallery$galleryLinkArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Gallery.photo
+ * Gallery.photos
  */
-export type Gallery$photoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Gallery$photosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Photo
    */

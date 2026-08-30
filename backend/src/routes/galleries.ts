@@ -8,14 +8,22 @@ import {
 } from "../dataAccessLayer/galleries.js";
 import { Router } from "express";
 const router = Router();
-import { any, string, z } from "zod";
+import { createAccess } from "../dataAccessLayer/acess.js";
+import { z } from "zod";
 import { AppError } from "../lib/errors.js";
-
+import { listAccess } from "../dataAccessLayer/acess.js";
 //validation for the content coming in for creating a gallery
 
 const createGallerySchema = z.object({
   name: z.string().min(1).max(200),
   shotOn: z.coerce.date(),
+});
+const createAccessSchema = z.object({
+  clientEmail: z.email(),
+  expiresInDays: z.number().min(1).max(365).default(30),
+  typeOfLink: z.enum(["Visible", "Downloadable"]).default("Visible"),
+  canComment: z.boolean().default(true),
+  password: z.string().min(4).optional(),
 });
 //galleries ima vekje od index.ts
 router.get("/", async (req: Request, res: Response) => {
@@ -45,5 +53,26 @@ router.delete("/:id", async (req: Request, res: Response) => {
   await deleteGallery(req.actor, params.id);
   res.status(204).end();
 });
+router.post("/:id/access", async (req: Request, res: Response) => {
+  const { id } = z.object({ id: z.uuid() }).parse(req.params);
+  const opts = createAccessSchema.parse(req.body);
 
+  const { link, token } = await createAccess(req.actor, id, opts);
+
+  res.status(201).json({
+    link: {
+      id: link.id,
+      clientEmail: link.clientEmail,
+      expiresAt: link.expiresAt,
+      typeOfLink: link.typeOfLink,
+      canComment: link.canComment,
+      linkUrl: `${process.env.APP_URL}/g/${token}`,
+    },
+  });
+});
+router.get("/:id/access", async (req: Request, res: Response) => {
+  const { id } = z.object({ id: z.uuid() }).parse(req.params);
+  const links = await listAccess(req.actor, id);
+  res.json({ links });
+});
 export default router;

@@ -282,7 +282,7 @@ export type PhotoCreateInput = {
   filename: string
   position: number
   createdAt?: Date | string
-  gallery: Prisma.GalleryCreateNestedOneWithoutPhotoInput
+  gallery: Prisma.GalleryCreateNestedOneWithoutPhotosInput
 }
 
 export type PhotoUncheckedCreateInput = {
@@ -300,7 +300,7 @@ export type PhotoUpdateInput = {
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  gallery?: Prisma.GalleryUpdateOneRequiredWithoutPhotoNestedInput
+  gallery?: Prisma.GalleryUpdateOneRequiredWithoutPhotosNestedInput
 }
 
 export type PhotoUncheckedUpdateInput = {

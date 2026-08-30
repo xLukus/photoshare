@@ -44,7 +44,7 @@ model Gallery {
   galleryLink GalleryLink[]
   createdById String
   createdBy   User          @relation(fields: [createdById], references: [id])
-  photo       Photo[]
+  photos      Photo[]
 
   //do we keep picture sin our databse or use cloud ? if we keep picture sthne we ned to have the pciture sin an array
   @@index([createdById, publishedAt])

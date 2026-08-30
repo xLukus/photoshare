@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
+import ShareModal from "./shareModal";
 export default function GalleryActions({
   galleryId,
   galleryTitle,
@@ -17,7 +17,7 @@ export default function GalleryActions({
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const router = useRouter();
-
+  const [sharing, setSharing] = useState(false);
   async function handlePublish() {
     setBusy(true);
     await fetch(`/api/galleries/${galleryId}/publish`, {
@@ -49,7 +49,10 @@ export default function GalleryActions({
           {publishedAt ? "Unpublish" : "Publish"}
         </button>
 
-        <button className="rounded-lg border border-white/15 px-4 py-2 text-sm text-neutral-300 transition-colors hover:border-white/30 hover:text-white">
+        <button
+          onClick={() => setSharing(true)}
+          className="rounded-lg border border-white/15 px-4 py-2 text-sm text-neutral-300 transition-colors hover:border-white/30 hover:text-white"
+        >
           Share
         </button>
 
@@ -98,6 +101,9 @@ export default function GalleryActions({
             </div>
           </div>
         </div>
+      )}
+      {sharing && (
+        <ShareModal galleryId={galleryId} onClose={() => setSharing(false)} />
       )}
     </>
   );

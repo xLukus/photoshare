@@ -1,6 +1,4 @@
 import type { Actor } from "../middleware/actor.js";
-import multer from "multer";
-import { randomUUID } from "node:crypto";
 import type { Photo } from "../generated/prisma/client.js";
 import { requireStaff, requireRole } from "../helper/actor.helper.js";
 import { processUpload } from "../lib/images.js";
@@ -129,6 +127,13 @@ export async function getPhotoFile(
   if (variant === "original") {
     if (actor.type === "anonymous") {
       throw new AppError(403, "FORBIDDEN", "Not allowed");
+    }
+    if (actor.type === "client" && actor.typeOfLink !== "Downloadable") {
+      throw new AppError(
+        403,
+        "FORBIDDEN",
+        "Downloads aren't enabled for this link",
+      );
     }
   }
   const photo = await prisma.photo.findUnique({ where: { id: photoId } });
