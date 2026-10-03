@@ -12,6 +12,7 @@ import { createAccess } from "../dataAccessLayer/acess.js";
 import { z } from "zod";
 import { AppError } from "../lib/errors.js";
 import { listAccess } from "../dataAccessLayer/acess.js";
+import { listGallerySelections } from "../dataAccessLayer/selections.js";
 //validation for the content coming in for creating a gallery
 
 const createGallerySchema = z.object({
@@ -74,5 +75,10 @@ router.get("/:id/access", async (req: Request, res: Response) => {
   const { id } = z.object({ id: z.uuid() }).parse(req.params);
   const links = await listAccess(req.actor, id);
   res.json({ links });
+});
+router.get("/:id/selections", async (req: Request, res: Response) => {
+  const { id } = z.object({ id: z.uuid() }).parse(req.params);
+  const photos = await listGallerySelections(req.actor, id);
+  res.json({ photos });
 });
 export default router;

@@ -240,6 +240,8 @@ export type GalleryLinkWhereInput = {
   lastSeenAt?: Prisma.DateTimeNullableFilter<"GalleryLink"> | Date | string | null
   belongsTo?: Prisma.XOR<Prisma.GalleryScalarRelationFilter, Prisma.GalleryWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  comments?: Prisma.CommentListRelationFilter
+  selections?: Prisma.SelectionListRelationFilter
 }
 
 export type GalleryLinkOrderByWithRelationInput = {
@@ -257,6 +259,8 @@ export type GalleryLinkOrderByWithRelationInput = {
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   belongsTo?: Prisma.GalleryOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
+  comments?: Prisma.CommentOrderByRelationAggregateInput
+  selections?: Prisma.SelectionOrderByRelationAggregateInput
 }
 
 export type GalleryLinkWhereUniqueInput = Prisma.AtLeast<{
@@ -277,6 +281,8 @@ export type GalleryLinkWhereUniqueInput = Prisma.AtLeast<{
   lastSeenAt?: Prisma.DateTimeNullableFilter<"GalleryLink"> | Date | string | null
   belongsTo?: Prisma.XOR<Prisma.GalleryScalarRelationFilter, Prisma.GalleryWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  comments?: Prisma.CommentListRelationFilter
+  selections?: Prisma.SelectionListRelationFilter
 }, "id" | "hashedToken">
 
 export type GalleryLinkOrderByWithAggregationInput = {
@@ -328,6 +334,8 @@ export type GalleryLinkCreateInput = {
   lastSeenAt?: Date | string | null
   belongsTo: Prisma.GalleryCreateNestedOneWithoutGalleryLinkInput
   createdBy: Prisma.UserCreateNestedOneWithoutGalleryLinksInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorLinkInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutLinkInput
 }
 
 export type GalleryLinkUncheckedCreateInput = {
@@ -343,6 +351,8 @@ export type GalleryLinkUncheckedCreateInput = {
   canComment?: boolean
   passwordHash?: string | null
   lastSeenAt?: Date | string | null
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorLinkInput
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutLinkInput
 }
 
 export type GalleryLinkUpdateInput = {
@@ -358,6 +368,8 @@ export type GalleryLinkUpdateInput = {
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   belongsTo?: Prisma.GalleryUpdateOneRequiredWithoutGalleryLinkNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGalleryLinksNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorLinkNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutLinkNestedInput
 }
 
 export type GalleryLinkUncheckedUpdateInput = {
@@ -373,6 +385,8 @@ export type GalleryLinkUncheckedUpdateInput = {
   canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorLinkNestedInput
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutLinkNestedInput
 }
 
 export type GalleryLinkCreateManyInput = {
@@ -473,6 +487,16 @@ export type GalleryLinkMinOrderByAggregateInput = {
   lastSeenAt?: Prisma.SortOrder
 }
 
+export type GalleryLinkNullableScalarRelationFilter = {
+  is?: Prisma.GalleryLinkWhereInput | null
+  isNot?: Prisma.GalleryLinkWhereInput | null
+}
+
+export type GalleryLinkScalarRelationFilter = {
+  is?: Prisma.GalleryLinkWhereInput
+  isNot?: Prisma.GalleryLinkWhereInput
+}
+
 export type GalleryLinkCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.GalleryLinkCreateWithoutCreatedByInput, Prisma.GalleryLinkUncheckedCreateWithoutCreatedByInput> | Prisma.GalleryLinkCreateWithoutCreatedByInput[] | Prisma.GalleryLinkUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.GalleryLinkCreateOrConnectWithoutCreatedByInput | Prisma.GalleryLinkCreateOrConnectWithoutCreatedByInput[]
@@ -569,6 +593,36 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type GalleryLinkCreateNestedOneWithoutCommentsInput = {
+  create?: Prisma.XOR<Prisma.GalleryLinkCreateWithoutCommentsInput, Prisma.GalleryLinkUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.GalleryLinkCreateOrConnectWithoutCommentsInput
+  connect?: Prisma.GalleryLinkWhereUniqueInput
+}
+
+export type GalleryLinkUpdateOneWithoutCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.GalleryLinkCreateWithoutCommentsInput, Prisma.GalleryLinkUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.GalleryLinkCreateOrConnectWithoutCommentsInput
+  upsert?: Prisma.GalleryLinkUpsertWithoutCommentsInput
+  disconnect?: Prisma.GalleryLinkWhereInput | boolean
+  delete?: Prisma.GalleryLinkWhereInput | boolean
+  connect?: Prisma.GalleryLinkWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GalleryLinkUpdateToOneWithWhereWithoutCommentsInput, Prisma.GalleryLinkUpdateWithoutCommentsInput>, Prisma.GalleryLinkUncheckedUpdateWithoutCommentsInput>
+}
+
+export type GalleryLinkCreateNestedOneWithoutSelectionsInput = {
+  create?: Prisma.XOR<Prisma.GalleryLinkCreateWithoutSelectionsInput, Prisma.GalleryLinkUncheckedCreateWithoutSelectionsInput>
+  connectOrCreate?: Prisma.GalleryLinkCreateOrConnectWithoutSelectionsInput
+  connect?: Prisma.GalleryLinkWhereUniqueInput
+}
+
+export type GalleryLinkUpdateOneRequiredWithoutSelectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.GalleryLinkCreateWithoutSelectionsInput, Prisma.GalleryLinkUncheckedCreateWithoutSelectionsInput>
+  connectOrCreate?: Prisma.GalleryLinkCreateOrConnectWithoutSelectionsInput
+  upsert?: Prisma.GalleryLinkUpsertWithoutSelectionsInput
+  connect?: Prisma.GalleryLinkWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GalleryLinkUpdateToOneWithWhereWithoutSelectionsInput, Prisma.GalleryLinkUpdateWithoutSelectionsInput>, Prisma.GalleryLinkUncheckedUpdateWithoutSelectionsInput>
+}
+
 export type GalleryLinkCreateWithoutCreatedByInput = {
   id?: string
   typeOfLink?: $Enums.GalleryLinkType
@@ -581,6 +635,8 @@ export type GalleryLinkCreateWithoutCreatedByInput = {
   passwordHash?: string | null
   lastSeenAt?: Date | string | null
   belongsTo: Prisma.GalleryCreateNestedOneWithoutGalleryLinkInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorLinkInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutLinkInput
 }
 
 export type GalleryLinkUncheckedCreateWithoutCreatedByInput = {
@@ -595,6 +651,8 @@ export type GalleryLinkUncheckedCreateWithoutCreatedByInput = {
   canComment?: boolean
   passwordHash?: string | null
   lastSeenAt?: Date | string | null
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorLinkInput
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutLinkInput
 }
 
 export type GalleryLinkCreateOrConnectWithoutCreatedByInput = {
@@ -653,6 +711,8 @@ export type GalleryLinkCreateWithoutBelongsToInput = {
   passwordHash?: string | null
   lastSeenAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGalleryLinksInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorLinkInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutLinkInput
 }
 
 export type GalleryLinkUncheckedCreateWithoutBelongsToInput = {
@@ -667,6 +727,8 @@ export type GalleryLinkUncheckedCreateWithoutBelongsToInput = {
   canComment?: boolean
   passwordHash?: string | null
   lastSeenAt?: Date | string | null
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorLinkInput
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutLinkInput
 }
 
 export type GalleryLinkCreateOrConnectWithoutBelongsToInput = {
@@ -695,6 +757,166 @@ export type GalleryLinkUpdateManyWithWhereWithoutBelongsToInput = {
   data: Prisma.XOR<Prisma.GalleryLinkUpdateManyMutationInput, Prisma.GalleryLinkUncheckedUpdateManyWithoutBelongsToInput>
 }
 
+export type GalleryLinkCreateWithoutCommentsInput = {
+  id?: string
+  typeOfLink?: $Enums.GalleryLinkType
+  expiresAt: Date | string
+  createdAt?: Date | string
+  hashedToken: string
+  revokedAt?: Date | string | null
+  clientEmail: string
+  canComment?: boolean
+  passwordHash?: string | null
+  lastSeenAt?: Date | string | null
+  belongsTo: Prisma.GalleryCreateNestedOneWithoutGalleryLinkInput
+  createdBy: Prisma.UserCreateNestedOneWithoutGalleryLinksInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutLinkInput
+}
+
+export type GalleryLinkUncheckedCreateWithoutCommentsInput = {
+  id?: string
+  belongsToId: string
+  typeOfLink?: $Enums.GalleryLinkType
+  expiresAt: Date | string
+  createdAt?: Date | string
+  createdById: string
+  hashedToken: string
+  revokedAt?: Date | string | null
+  clientEmail: string
+  canComment?: boolean
+  passwordHash?: string | null
+  lastSeenAt?: Date | string | null
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutLinkInput
+}
+
+export type GalleryLinkCreateOrConnectWithoutCommentsInput = {
+  where: Prisma.GalleryLinkWhereUniqueInput
+  create: Prisma.XOR<Prisma.GalleryLinkCreateWithoutCommentsInput, Prisma.GalleryLinkUncheckedCreateWithoutCommentsInput>
+}
+
+export type GalleryLinkUpsertWithoutCommentsInput = {
+  update: Prisma.XOR<Prisma.GalleryLinkUpdateWithoutCommentsInput, Prisma.GalleryLinkUncheckedUpdateWithoutCommentsInput>
+  create: Prisma.XOR<Prisma.GalleryLinkCreateWithoutCommentsInput, Prisma.GalleryLinkUncheckedCreateWithoutCommentsInput>
+  where?: Prisma.GalleryLinkWhereInput
+}
+
+export type GalleryLinkUpdateToOneWithWhereWithoutCommentsInput = {
+  where?: Prisma.GalleryLinkWhereInput
+  data: Prisma.XOR<Prisma.GalleryLinkUpdateWithoutCommentsInput, Prisma.GalleryLinkUncheckedUpdateWithoutCommentsInput>
+}
+
+export type GalleryLinkUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOfLink?: Prisma.EnumGalleryLinkTypeFieldUpdateOperationsInput | $Enums.GalleryLinkType
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hashedToken?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clientEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  belongsTo?: Prisma.GalleryUpdateOneRequiredWithoutGalleryLinkNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutGalleryLinksNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutLinkNestedInput
+}
+
+export type GalleryLinkUncheckedUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  belongsToId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOfLink?: Prisma.EnumGalleryLinkTypeFieldUpdateOperationsInput | $Enums.GalleryLinkType
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  hashedToken?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clientEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutLinkNestedInput
+}
+
+export type GalleryLinkCreateWithoutSelectionsInput = {
+  id?: string
+  typeOfLink?: $Enums.GalleryLinkType
+  expiresAt: Date | string
+  createdAt?: Date | string
+  hashedToken: string
+  revokedAt?: Date | string | null
+  clientEmail: string
+  canComment?: boolean
+  passwordHash?: string | null
+  lastSeenAt?: Date | string | null
+  belongsTo: Prisma.GalleryCreateNestedOneWithoutGalleryLinkInput
+  createdBy: Prisma.UserCreateNestedOneWithoutGalleryLinksInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorLinkInput
+}
+
+export type GalleryLinkUncheckedCreateWithoutSelectionsInput = {
+  id?: string
+  belongsToId: string
+  typeOfLink?: $Enums.GalleryLinkType
+  expiresAt: Date | string
+  createdAt?: Date | string
+  createdById: string
+  hashedToken: string
+  revokedAt?: Date | string | null
+  clientEmail: string
+  canComment?: boolean
+  passwordHash?: string | null
+  lastSeenAt?: Date | string | null
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorLinkInput
+}
+
+export type GalleryLinkCreateOrConnectWithoutSelectionsInput = {
+  where: Prisma.GalleryLinkWhereUniqueInput
+  create: Prisma.XOR<Prisma.GalleryLinkCreateWithoutSelectionsInput, Prisma.GalleryLinkUncheckedCreateWithoutSelectionsInput>
+}
+
+export type GalleryLinkUpsertWithoutSelectionsInput = {
+  update: Prisma.XOR<Prisma.GalleryLinkUpdateWithoutSelectionsInput, Prisma.GalleryLinkUncheckedUpdateWithoutSelectionsInput>
+  create: Prisma.XOR<Prisma.GalleryLinkCreateWithoutSelectionsInput, Prisma.GalleryLinkUncheckedCreateWithoutSelectionsInput>
+  where?: Prisma.GalleryLinkWhereInput
+}
+
+export type GalleryLinkUpdateToOneWithWhereWithoutSelectionsInput = {
+  where?: Prisma.GalleryLinkWhereInput
+  data: Prisma.XOR<Prisma.GalleryLinkUpdateWithoutSelectionsInput, Prisma.GalleryLinkUncheckedUpdateWithoutSelectionsInput>
+}
+
+export type GalleryLinkUpdateWithoutSelectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOfLink?: Prisma.EnumGalleryLinkTypeFieldUpdateOperationsInput | $Enums.GalleryLinkType
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hashedToken?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clientEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  belongsTo?: Prisma.GalleryUpdateOneRequiredWithoutGalleryLinkNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutGalleryLinksNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorLinkNestedInput
+}
+
+export type GalleryLinkUncheckedUpdateWithoutSelectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  belongsToId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeOfLink?: Prisma.EnumGalleryLinkTypeFieldUpdateOperationsInput | $Enums.GalleryLinkType
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  hashedToken?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clientEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorLinkNestedInput
+}
+
 export type GalleryLinkCreateManyCreatedByInput = {
   id?: string
   belongsToId: string
@@ -721,6 +943,8 @@ export type GalleryLinkUpdateWithoutCreatedByInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   belongsTo?: Prisma.GalleryUpdateOneRequiredWithoutGalleryLinkNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorLinkNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutLinkNestedInput
 }
 
 export type GalleryLinkUncheckedUpdateWithoutCreatedByInput = {
@@ -735,6 +959,8 @@ export type GalleryLinkUncheckedUpdateWithoutCreatedByInput = {
   canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorLinkNestedInput
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutLinkNestedInput
 }
 
 export type GalleryLinkUncheckedUpdateManyWithoutCreatedByInput = {
@@ -777,6 +1003,8 @@ export type GalleryLinkUpdateWithoutBelongsToInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGalleryLinksNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorLinkNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutLinkNestedInput
 }
 
 export type GalleryLinkUncheckedUpdateWithoutBelongsToInput = {
@@ -791,6 +1019,8 @@ export type GalleryLinkUncheckedUpdateWithoutBelongsToInput = {
   canComment?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorLinkNestedInput
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutLinkNestedInput
 }
 
 export type GalleryLinkUncheckedUpdateManyWithoutBelongsToInput = {
@@ -808,6 +1038,44 @@ export type GalleryLinkUncheckedUpdateManyWithoutBelongsToInput = {
 }
 
 
+/**
+ * Count Type GalleryLinkCountOutputType
+ */
+
+export type GalleryLinkCountOutputType = {
+  comments: number
+  selections: number
+}
+
+export type GalleryLinkCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  comments?: boolean | GalleryLinkCountOutputTypeCountCommentsArgs
+  selections?: boolean | GalleryLinkCountOutputTypeCountSelectionsArgs
+}
+
+/**
+ * GalleryLinkCountOutputType without action
+ */
+export type GalleryLinkCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GalleryLinkCountOutputType
+   */
+  select?: Prisma.GalleryLinkCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * GalleryLinkCountOutputType without action
+ */
+export type GalleryLinkCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommentWhereInput
+}
+
+/**
+ * GalleryLinkCountOutputType without action
+ */
+export type GalleryLinkCountOutputTypeCountSelectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SelectionWhereInput
+}
+
 
 export type GalleryLinkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -824,6 +1092,9 @@ export type GalleryLinkSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   lastSeenAt?: boolean
   belongsTo?: boolean | Prisma.GalleryDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  comments?: boolean | Prisma.GalleryLink$commentsArgs<ExtArgs>
+  selections?: boolean | Prisma.GalleryLink$selectionsArgs<ExtArgs>
+  _count?: boolean | Prisma.GalleryLinkCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["galleryLink"]>
 
 export type GalleryLinkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -879,6 +1150,9 @@ export type GalleryLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type GalleryLinkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   belongsTo?: boolean | Prisma.GalleryDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  comments?: boolean | Prisma.GalleryLink$commentsArgs<ExtArgs>
+  selections?: boolean | Prisma.GalleryLink$selectionsArgs<ExtArgs>
+  _count?: boolean | Prisma.GalleryLinkCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GalleryLinkIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   belongsTo?: boolean | Prisma.GalleryDefaultArgs<ExtArgs>
@@ -894,6 +1168,8 @@ export type $GalleryLinkPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     belongsTo: Prisma.$GalleryPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
+    comments: Prisma.$CommentPayload<ExtArgs>[]
+    selections: Prisma.$SelectionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1304,6 +1580,8 @@ export interface Prisma__GalleryLinkClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   belongsTo<T extends Prisma.GalleryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GalleryDefaultArgs<ExtArgs>>): Prisma.Prisma__GalleryClient<runtime.Types.Result.GetResult<Prisma.$GalleryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  comments<T extends Prisma.GalleryLink$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GalleryLink$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  selections<T extends Prisma.GalleryLink$selectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GalleryLink$selectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SelectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1743,6 +2021,54 @@ export type GalleryLinkDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many GalleryLinks to delete.
    */
   limit?: number
+}
+
+/**
+ * GalleryLink.comments
+ */
+export type GalleryLink$commentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Comment
+   */
+  select?: Prisma.CommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Comment
+   */
+  omit?: Prisma.CommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommentInclude<ExtArgs> | null
+  where?: Prisma.CommentWhereInput
+  orderBy?: Prisma.CommentOrderByWithRelationInput | Prisma.CommentOrderByWithRelationInput[]
+  cursor?: Prisma.CommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommentScalarFieldEnum | Prisma.CommentScalarFieldEnum[]
+}
+
+/**
+ * GalleryLink.selections
+ */
+export type GalleryLink$selectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Selection
+   */
+  select?: Prisma.SelectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Selection
+   */
+  omit?: Prisma.SelectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SelectionInclude<ExtArgs> | null
+  where?: Prisma.SelectionWhereInput
+  orderBy?: Prisma.SelectionOrderByWithRelationInput | Prisma.SelectionOrderByWithRelationInput[]
+  cursor?: Prisma.SelectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SelectionScalarFieldEnum | Prisma.SelectionScalarFieldEnum[]
 }
 
 /**

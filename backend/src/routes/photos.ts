@@ -17,7 +17,6 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 50 * 1024 * 1024, files: 250 },
 });
-
 router.get("/galleries/:id/photos", async (req: Request, res: Response) => {
   const params = z.object({ id: z.uuid() }).parse(req.params);
   const photos = await listPhotos(req.actor, params.id);
@@ -87,4 +86,5 @@ router.get("/photos/:id/file", async (req: Request, res: Response) => {
   res.set("Cache-Control", "private, max-age=300");
   res.type("image/jpeg").send(buffer);
 });
+
 export default router;

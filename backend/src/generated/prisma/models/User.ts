@@ -185,6 +185,7 @@ export type UserWhereInput = {
   createdGalleries?: Prisma.GalleryListRelationFilter
   galleryLinks?: Prisma.GalleryLinkListRelationFilter
   userSession?: Prisma.SessionListRelationFilter
+  comments?: Prisma.CommentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -196,6 +197,7 @@ export type UserOrderByWithRelationInput = {
   createdGalleries?: Prisma.GalleryOrderByRelationAggregateInput
   galleryLinks?: Prisma.GalleryLinkOrderByRelationAggregateInput
   userSession?: Prisma.SessionOrderByRelationAggregateInput
+  comments?: Prisma.CommentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -210,6 +212,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdGalleries?: Prisma.GalleryListRelationFilter
   galleryLinks?: Prisma.GalleryLinkListRelationFilter
   userSession?: Prisma.SessionListRelationFilter
+  comments?: Prisma.CommentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -243,6 +246,7 @@ export type UserCreateInput = {
   createdGalleries?: Prisma.GalleryCreateNestedManyWithoutCreatedByInput
   galleryLinks?: Prisma.GalleryLinkCreateNestedManyWithoutCreatedByInput
   userSession?: Prisma.SessionCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -254,6 +258,7 @@ export type UserUncheckedCreateInput = {
   createdGalleries?: Prisma.GalleryUncheckedCreateNestedManyWithoutCreatedByInput
   galleryLinks?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutCreatedByInput
   userSession?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserUpdateInput = {
@@ -265,6 +270,7 @@ export type UserUpdateInput = {
   createdGalleries?: Prisma.GalleryUpdateManyWithoutCreatedByNestedInput
   galleryLinks?: Prisma.GalleryLinkUpdateManyWithoutCreatedByNestedInput
   userSession?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -276,6 +282,7 @@ export type UserUncheckedUpdateInput = {
   createdGalleries?: Prisma.GalleryUncheckedUpdateManyWithoutCreatedByNestedInput
   galleryLinks?: Prisma.GalleryLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   userSession?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -329,6 +336,11 @@ export type UserMinOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -385,6 +397,22 @@ export type UserUpdateOneRequiredWithoutUserSessionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserSessionInput, Prisma.UserUpdateWithoutUserSessionInput>, Prisma.UserUncheckedUpdateWithoutUserSessionInput>
 }
 
+export type UserCreateNestedOneWithoutCommentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommentsInput, Prisma.UserUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommentsInput, Prisma.UserUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommentsInput
+  upsert?: Prisma.UserUpsertWithoutCommentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommentsInput, Prisma.UserUpdateWithoutCommentsInput>, Prisma.UserUncheckedUpdateWithoutCommentsInput>
+}
+
 export type UserCreateWithoutCreatedGalleriesInput = {
   id?: string
   email: string
@@ -393,6 +421,7 @@ export type UserCreateWithoutCreatedGalleriesInput = {
   createdAt?: Date | string
   galleryLinks?: Prisma.GalleryLinkCreateNestedManyWithoutCreatedByInput
   userSession?: Prisma.SessionCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedGalleriesInput = {
@@ -403,6 +432,7 @@ export type UserUncheckedCreateWithoutCreatedGalleriesInput = {
   createdAt?: Date | string
   galleryLinks?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutCreatedByInput
   userSession?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedGalleriesInput = {
@@ -429,6 +459,7 @@ export type UserUpdateWithoutCreatedGalleriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   galleryLinks?: Prisma.GalleryLinkUpdateManyWithoutCreatedByNestedInput
   userSession?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedGalleriesInput = {
@@ -439,6 +470,7 @@ export type UserUncheckedUpdateWithoutCreatedGalleriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   galleryLinks?: Prisma.GalleryLinkUncheckedUpdateManyWithoutCreatedByNestedInput
   userSession?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserCreateWithoutGalleryLinksInput = {
@@ -449,6 +481,7 @@ export type UserCreateWithoutGalleryLinksInput = {
   createdAt?: Date | string
   createdGalleries?: Prisma.GalleryCreateNestedManyWithoutCreatedByInput
   userSession?: Prisma.SessionCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserUncheckedCreateWithoutGalleryLinksInput = {
@@ -459,6 +492,7 @@ export type UserUncheckedCreateWithoutGalleryLinksInput = {
   createdAt?: Date | string
   createdGalleries?: Prisma.GalleryUncheckedCreateNestedManyWithoutCreatedByInput
   userSession?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserCreateOrConnectWithoutGalleryLinksInput = {
@@ -485,6 +519,7 @@ export type UserUpdateWithoutGalleryLinksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdGalleries?: Prisma.GalleryUpdateManyWithoutCreatedByNestedInput
   userSession?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGalleryLinksInput = {
@@ -495,6 +530,7 @@ export type UserUncheckedUpdateWithoutGalleryLinksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdGalleries?: Prisma.GalleryUncheckedUpdateManyWithoutCreatedByNestedInput
   userSession?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserCreateWithoutUserSessionInput = {
@@ -505,6 +541,7 @@ export type UserCreateWithoutUserSessionInput = {
   createdAt?: Date | string
   createdGalleries?: Prisma.GalleryCreateNestedManyWithoutCreatedByInput
   galleryLinks?: Prisma.GalleryLinkCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserUncheckedCreateWithoutUserSessionInput = {
@@ -515,6 +552,7 @@ export type UserUncheckedCreateWithoutUserSessionInput = {
   createdAt?: Date | string
   createdGalleries?: Prisma.GalleryUncheckedCreateNestedManyWithoutCreatedByInput
   galleryLinks?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorUserInput
 }
 
 export type UserCreateOrConnectWithoutUserSessionInput = {
@@ -541,6 +579,7 @@ export type UserUpdateWithoutUserSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdGalleries?: Prisma.GalleryUpdateManyWithoutCreatedByNestedInput
   galleryLinks?: Prisma.GalleryLinkUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserSessionInput = {
@@ -551,6 +590,67 @@ export type UserUncheckedUpdateWithoutUserSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdGalleries?: Prisma.GalleryUncheckedUpdateManyWithoutCreatedByNestedInput
   galleryLinks?: Prisma.GalleryLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorUserNestedInput
+}
+
+export type UserCreateWithoutCommentsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  type: $Enums.UserType
+  createdAt?: Date | string
+  createdGalleries?: Prisma.GalleryCreateNestedManyWithoutCreatedByInput
+  galleryLinks?: Prisma.GalleryLinkCreateNestedManyWithoutCreatedByInput
+  userSession?: Prisma.SessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCommentsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  type: $Enums.UserType
+  createdAt?: Date | string
+  createdGalleries?: Prisma.GalleryUncheckedCreateNestedManyWithoutCreatedByInput
+  galleryLinks?: Prisma.GalleryLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  userSession?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCommentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommentsInput, Prisma.UserUncheckedCreateWithoutCommentsInput>
+}
+
+export type UserUpsertWithoutCommentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommentsInput, Prisma.UserUncheckedUpdateWithoutCommentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommentsInput, Prisma.UserUncheckedCreateWithoutCommentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommentsInput, Prisma.UserUncheckedUpdateWithoutCommentsInput>
+}
+
+export type UserUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdGalleries?: Prisma.GalleryUpdateManyWithoutCreatedByNestedInput
+  galleryLinks?: Prisma.GalleryLinkUpdateManyWithoutCreatedByNestedInput
+  userSession?: Prisma.SessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdGalleries?: Prisma.GalleryUncheckedUpdateManyWithoutCreatedByNestedInput
+  galleryLinks?: Prisma.GalleryLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  userSession?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -562,12 +662,14 @@ export type UserCountOutputType = {
   createdGalleries: number
   galleryLinks: number
   userSession: number
+  comments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdGalleries?: boolean | UserCountOutputTypeCountCreatedGalleriesArgs
   galleryLinks?: boolean | UserCountOutputTypeCountGalleryLinksArgs
   userSession?: boolean | UserCountOutputTypeCountUserSessionArgs
+  comments?: boolean | UserCountOutputTypeCountCommentsArgs
 }
 
 /**
@@ -601,6 +703,13 @@ export type UserCountOutputTypeCountUserSessionArgs<ExtArgs extends runtime.Type
   where?: Prisma.SessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -611,6 +720,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdGalleries?: boolean | Prisma.User$createdGalleriesArgs<ExtArgs>
   galleryLinks?: boolean | Prisma.User$galleryLinksArgs<ExtArgs>
   userSession?: boolean | Prisma.User$userSessionArgs<ExtArgs>
+  comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -643,6 +753,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdGalleries?: boolean | Prisma.User$createdGalleriesArgs<ExtArgs>
   galleryLinks?: boolean | Prisma.User$galleryLinksArgs<ExtArgs>
   userSession?: boolean | Prisma.User$userSessionArgs<ExtArgs>
+  comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -654,6 +765,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdGalleries: Prisma.$GalleryPayload<ExtArgs>[]
     galleryLinks: Prisma.$GalleryLinkPayload<ExtArgs>[]
     userSession: Prisma.$SessionPayload<ExtArgs>[]
+    comments: Prisma.$CommentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1058,6 +1170,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdGalleries<T extends Prisma.User$createdGalleriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdGalleriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GalleryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   galleryLinks<T extends Prisma.User$galleryLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$galleryLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GalleryLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userSession<T extends Prisma.User$userSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userSessionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  comments<T extends Prisma.User$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1554,6 +1667,30 @@ export type User$userSessionArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
+ * User.comments
+ */
+export type User$commentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Comment
+   */
+  select?: Prisma.CommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Comment
+   */
+  omit?: Prisma.CommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommentInclude<ExtArgs> | null
+  where?: Prisma.CommentWhereInput
+  orderBy?: Prisma.CommentOrderByWithRelationInput | Prisma.CommentOrderByWithRelationInput[]
+  cursor?: Prisma.CommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommentScalarFieldEnum | Prisma.CommentScalarFieldEnum[]
 }
 
 /**

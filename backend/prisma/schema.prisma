@@ -33,6 +33,7 @@ model User {
   createdGalleries Gallery[]
   galleryLinks     GalleryLink[]
   userSession      Session[]
+  comments         Comment[]
 }
 
 model Gallery {
@@ -51,20 +52,23 @@ model Gallery {
 }
 
 model GalleryLink {
-  id           String          @id @default(uuid())
-  belongsToId  String
-  belongsTo    Gallery         @relation(fields: [belongsToId], references: [id])
-  typeOfLink   GalleryLinkType @default(Visible) //if startExpiry then add valid for because i may be working on the galley for a few days and dont want to send that to the client 
-  expiresAt    DateTime // createdAt + validFor is expiration date
-  createdAt    DateTime        @default(now()) // the link for validlity
-  createdById  String
-  createdBy    User            @relation(fields: [createdById], references: [id])
-  hashedToken  String          @unique
-  revokedAt    DateTime?
-  clientEmail  String
-  canComment   Boolean         @default(true)
-  passwordHash String?
-  lastSeenAt   DateTime?
+  id                    String          @id @default(uuid())
+  belongsToId           String
+  belongsTo             Gallery         @relation(fields: [belongsToId], references: [id], onDelete: Cascade)
+  typeOfLink            GalleryLinkType @default(Visible) //if startExpiry then add valid for because i may be working on the galley for a few days and dont want to send that to the client 
+  expiresAt             DateTime // createdAt + validFor is expiration date
+  createdAt             DateTime        @default(now()) // the link for validlity
+  createdById           String
+  createdBy             User            @relation(fields: [createdById], references: [id])
+  hashedToken           String          @unique
+  revokedAt             DateTime?
+  clientEmail           String
+  canComment            Boolean         @default(true)
+  passwordHash          String?
+  lastSeenAt            DateTime?
+  comments              Comment[]
+  selections            Selection[]
+  selectionsSubmittedAt DateTime?
 
   @@index([belongsToId])
 }
@@ -82,13 +86,15 @@ model Session {
 }
 
 model Photo {
-  id         String   @id @default(uuid())
+  id         String      @id @default(uuid())
   galleryId  String
-  gallery    Gallery  @relation(fields: [galleryId], references: [id], onDelete: Cascade)
-  storageKey String   @unique
+  gallery    Gallery     @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+  storageKey String      @unique
   filename   String
   position   Int
-  createdAt  DateTime @default(now())
+  createdAt  DateTime    @default(now())
+  comments   Comment[]
+  selections Selection[]
 
   @@index([galleryId, position])
 }
@@ -104,4 +110,38 @@ model AuditLog {
 
   @@index([targetType, targetId])
   @@index([createdAt])
+}
+
+model Comment {
+  id      String @id @default(uuid())
+  photoId String
+  photo   Photo  @relation(fields: [photoId], references: [id], onDelete: Cascade)
+
+  // exactly one of these is set — enforce in the DAL
+  authorUserId String?
+  authorUser   User?        @relation(fields: [authorUserId], references: [id])
+  authorLinkId String?
+  authorLink   GalleryLink? @relation(fields: [authorLinkId], references: [id])
+
+  parentId String?
+  parent   Comment?  @relation("CommentThread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentThread")
+
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([photoId, createdAt])
+  @@index([parentId])
+}
+
+model Selection {
+  id        String      @id @default(uuid())
+  photoId   String
+  photo     Photo       @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  linkId    String
+  link      GalleryLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  @@unique([photoId, linkId])
+  @@index([linkId])
 }

@@ -47,3 +47,13 @@ export type Photo = Prisma.PhotoModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Comment
+ * 
+ */
+export type Comment = Prisma.CommentModel
+/**
+ * Model Selection
+ * 
+ */
+export type Selection = Prisma.SelectionModel

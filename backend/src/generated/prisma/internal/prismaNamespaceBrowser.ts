@@ -56,7 +56,9 @@ export const ModelName = {
   GalleryLink: 'GalleryLink',
   Session: 'Session',
   Photo: 'Photo',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Comment: 'Comment',
+  Selection: 'Selection'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -151,6 +153,29 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const CommentScalarFieldEnum = {
+  id: 'id',
+  photoId: 'photoId',
+  authorUserId: 'authorUserId',
+  authorLinkId: 'authorLinkId',
+  parentId: 'parentId',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
+
+
+export const SelectionScalarFieldEnum = {
+  id: 'id',
+  photoId: 'photoId',
+  linkId: 'linkId',
+  createdAt: 'createdAt'
+} as const
+
+export type SelectionScalarFieldEnum = (typeof SelectionScalarFieldEnum)[keyof typeof SelectionScalarFieldEnum]
 
 
 export const SortOrder = {

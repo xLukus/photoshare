@@ -6,7 +6,11 @@ import GalleryActions from "@/app/components/galleryActions";
 import PhotoGrid from "@/app/components/photoGrid";
 export default async function GalleryPage(props: PageProps<"/galleries/[id]">) {
   const { id } = await props.params;
-
+  const selRes = await fetch(
+    `${process.env.API_URL}/api/galleries/${id}/selections`,
+    { headers: { cookie: (await cookies()).toString() }, cache: "no-store" },
+  );
+  const { photos: selectedPhotos } = await selRes.json();
   // const gallery = await serverFetch(`/api/galleries/${id}`);
   const res = await fetch(`${process.env.API_URL}/api/galleries/${id}`, {
     headers: { cookie: (await cookies()).toString() },
@@ -74,7 +78,11 @@ export default async function GalleryPage(props: PageProps<"/galleries/[id]">) {
 
         {/* upload — always visible, uploads happen in batches */}
         <PhotoUploader id={gallery.id} />
-        <PhotoGrid galleryId={gallery.id} photos={photos} />
+        <PhotoGrid
+          galleryId={gallery.id}
+          photos={photos}
+          selectedIds={selectedPhotos.map((p: any) => p.id)}
+        />
       </div>
     </main>
   );

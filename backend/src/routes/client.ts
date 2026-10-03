@@ -8,6 +8,11 @@ import { z } from "zod";
 import { touchAccess } from "../dataAccessLayer/acess.js";
 import { verifyPassword } from "../lib/passwords.js";
 import { signPhotoUrl } from "../lib/signedUrls.js";
+import {
+  setSelections,
+  listGallerySelections,
+  listSelections,
+} from "../dataAccessLayer/selections.js";
 router.post("/session", async (req: Request, res: Response) => {
   const { token, password } = z
     .object({ token: z.string().min(1), password: z.string().optional() })
@@ -58,6 +63,37 @@ router.get("/gallery", async (req: Request, res: Response) => {
         previewUrl: `/api/photos/${p.id}/file${signPhotoUrl(p.id, "preview", 3600_000)}`,
       })),
     },
+    selectedIds: await listSelections(req.actor),
+  });
+});
+router.post("/selections", async (req, res) => {
+  const { photoIds } = z
+    .object({ photoIds: z.array(z.uuid()) })
+    .parse(req.body);
+  const result = await setSelections(req.actor, photoIds);
+  res.json(result);
+});
+router.get("/:id/selections", async (req, res) => {
+  const { id } = z.object({ id: z.uuid() }).parse(req.params);
+  const photos = await listGallerySelections(req.actor, id);
+  res.json({ photos });
+});
+router.get("/gallery", async (req: Request, res: Response) => {
+  const gallery = await getClientGallery(req.actor);
+  const selectedIds = await listSelections(req.actor);
+
+  res.json({
+    gallery: {
+      title: gallery.title,
+      shotOn: gallery.shotOn,
+      photos: gallery.photos.map((p) => ({
+        id: p.id,
+        filename: p.filename,
+        thumbUrl: `/api/photos/${p.id}/file${signPhotoUrl(p.id, "thumb", 3600_000)}`,
+        previewUrl: `/api/photos/${p.id}/file${signPhotoUrl(p.id, "preview", 3600_000)}`,
+      })),
+    },
+    selectedIds,
   });
 });
 export default router;

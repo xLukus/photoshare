@@ -1,6 +1,5 @@
 import prisma from "../db.js";
 import type { Actor } from "../middleware/actor.js";
-import { AppError } from "../lib/errors.js";
 import { requireRole, requireStaff } from "../helper/actor.helper.js";
 import { logAction } from "./audit.js";
 

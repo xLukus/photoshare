@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-
+import CommentThread from "@/app/components/commentThread";
 type Photo = {
   id: string;
   filename: string;
@@ -18,12 +18,15 @@ type State =
 export default function ClientGalleryPage(props: {
   params: Promise<{ token: string }>;
 }) {
+  const [canComment, setCanComment] = useState(true);
   const [token, setToken] = useState<string | null>(null);
   const [state, setState] = useState<State>({ status: "loading" });
   const [password, setPassword] = useState("");
   const [pwError, setPwError] = useState<string | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedAt, setSubmittedAt] = useState<string | null>(null);
   useEffect(() => {
     props.params.then((p) => setToken(p.token));
   }, [props.params]);
@@ -54,6 +57,8 @@ export default function ClientGalleryPage(props: {
       });
       return;
     }
+    const session = await res.json();
+    setCanComment(session.canComment);
 
     const galleryRes = await fetch("/api/client/gallery", {
       credentials: "include",
@@ -64,15 +69,36 @@ export default function ClientGalleryPage(props: {
       return;
     }
 
-    const { gallery } = await galleryRes.json();
+    const { gallery, selectedIds } = await galleryRes.json();
     setState({
       status: "ready",
       title: gallery.title,
       shotOn: gallery.shotOn,
       photos: gallery.photos,
     });
-  }
 
+    setSelected(new Set<string>(selectedIds ?? []));
+  }
+  function toggle(id: string) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+    setSubmittedAt(null);
+  }
+  async function submit() {
+    setSubmitting(true);
+    const res = await fetch("/api/client/selections", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ photoIds: [...selected] }),
+    });
+    setSubmitting(false);
+    if (res.ok) setSubmittedAt(new Date().toISOString());
+  }
   useEffect(() => {
     if (openIndex === null || state.status !== "ready") return;
 
@@ -204,6 +230,25 @@ export default function ClientGalleryPage(props: {
             >
               <button
                 type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggle(p.id);
+                }}
+                className={
+                  selected.has(p.id)
+                    ? "absolute top-2 right-2 rounded-full bg-neutral-950/70 p-1.5 text-base leading-none text-red-400"
+                    : "absolute top-2 right-2 rounded-full bg-neutral-950/70 p-1.5 text-base leading-none text-white/50 opacity-0 transition-opacity group-hover:opacity-100"
+                }
+                aria-label={
+                  selected.has(p.id)
+                    ? "Remove from selection"
+                    : "Add to selection"
+                }
+              >
+                {selected.has(p.id) ? "♥" : "♡"}
+              </button>
+              <button
+                type="button"
                 onClick={() => setOpenIndex(i)}
                 className="block h-full w-full cursor-zoom-in"
               >
@@ -226,60 +271,110 @@ export default function ClientGalleryPage(props: {
             if (e.target === e.currentTarget) setOpenIndex(null);
           }}
         >
-          <div className="flex shrink-0 items-center justify-between px-6 py-4">
+          <div className="flex shrink-0 items-center justify-between gap-4 px-6 py-4">
             <p className="text-xs text-neutral-600">
               {openIndex! + 1} of {state.photos.length}
             </p>
+
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => toggle(current.id)}
+                className={
+                  selected.has(current.id)
+                    ? "rounded-lg px-3 py-1.5 text-sm text-red-400"
+                    : "rounded-lg px-3 py-1.5 text-sm text-neutral-400 transition-colors hover:text-white"
+                }
+              >
+                {selected.has(current.id) ? "♥ Selected" : "♡ Select"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenIndex((i) =>
+                    i === null
+                      ? null
+                      : (i - 1 + state.photos.length) % state.photos.length,
+                  )
+                }
+                className="rounded-lg px-3 py-2 text-neutral-500 transition-colors hover:bg-white/5 hover:text-white"
+                aria-label="Previous"
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenIndex((i) =>
+                    i === null ? null : (i + 1) % state.photos.length,
+                  )
+                }
+                className="rounded-lg px-3 py-2 text-neutral-500 transition-colors hover:bg-white/5 hover:text-white"
+                aria-label="Next"
+              >
+                ›
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setOpenIndex(null)}
+                className="ml-2 rounded-lg p-2 text-neutral-500 transition-colors hover:bg-white/5 hover:text-white"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div className="flex min-h-0 flex-1 flex-col gap-6 px-6 pb-6 lg:flex-row">
+            <div
+              className="flex min-h-0 flex-1 items-center justify-center"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setOpenIndex(null);
+              }}
+            >
+              <img
+                src={current.previewUrl}
+                alt=""
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+
+            <aside className="min-h-0 w-full shrink-0 border-t border-white/[0.08] pt-4 lg:w-80 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+              <CommentThread photoId={current.id} canComment={canComment} />
+            </aside>
+          </div>
+        </div>
+      )}
+      {selected.size > 0 && (
+        <div className="sticky bottom-0 border-t border-white/10 bg-neutral-950/90 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+            <div>
+              <p className="text-sm text-white">
+                {selected.size} {selected.size === 1 ? "photo" : "photos"}{" "}
+                selected
+              </p>
+              {submittedAt && (
+                <p className="mt-0.5 text-xs text-emerald-400">
+                  Sent to the studio
+                </p>
+              )}
+            </div>
             <button
               type="button"
-              onClick={() => setOpenIndex(null)}
-              className="rounded-lg p-2 text-neutral-500 transition-colors hover:bg-white/5 hover:text-white"
-              aria-label="Close"
+              onClick={submit}
+              disabled={submitting || !!submittedAt}
+              className="shrink-0 rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-neutral-950 transition-opacity hover:opacity-90 disabled:opacity-40"
             >
-              ✕
+              {submitting
+                ? "Sending…"
+                : submittedAt
+                  ? "Sent"
+                  : "Send selection"}
             </button>
           </div>
-
-          <div
-            className="flex min-h-0 flex-1 items-center justify-center px-6 pb-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setOpenIndex(null);
-            }}
-          >
-            <img
-              src={current.previewUrl}
-              alt=""
-              className="max-h-full max-w-full object-contain"
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              setOpenIndex((i) =>
-                i === null
-                  ? null
-                  : (i - 1 + state.photos.length) % state.photos.length,
-              )
-            }
-            className="absolute top-1/2 left-4 -translate-y-1/2 rounded-full border border-white/10 bg-neutral-950/70 p-3 text-neutral-400 transition-colors hover:border-white/25 hover:text-white"
-            aria-label="Previous"
-          >
-            ‹
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setOpenIndex((i) =>
-                i === null ? null : (i + 1) % state.photos.length,
-              )
-            }
-            className="absolute top-1/2 right-4 -translate-y-1/2 rounded-full border border-white/10 bg-neutral-950/70 p-3 text-neutral-400 transition-colors hover:border-white/25 hover:text-white"
-            aria-label="Next"
-          >
-            ›
-          </button>
         </div>
       )}
     </main>

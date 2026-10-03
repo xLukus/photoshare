@@ -225,6 +225,8 @@ export type PhotoWhereInput = {
   position?: Prisma.IntFilter<"Photo"> | number
   createdAt?: Prisma.DateTimeFilter<"Photo"> | Date | string
   gallery?: Prisma.XOR<Prisma.GalleryScalarRelationFilter, Prisma.GalleryWhereInput>
+  comments?: Prisma.CommentListRelationFilter
+  selections?: Prisma.SelectionListRelationFilter
 }
 
 export type PhotoOrderByWithRelationInput = {
@@ -235,6 +237,8 @@ export type PhotoOrderByWithRelationInput = {
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   gallery?: Prisma.GalleryOrderByWithRelationInput
+  comments?: Prisma.CommentOrderByRelationAggregateInput
+  selections?: Prisma.SelectionOrderByRelationAggregateInput
 }
 
 export type PhotoWhereUniqueInput = Prisma.AtLeast<{
@@ -248,6 +252,8 @@ export type PhotoWhereUniqueInput = Prisma.AtLeast<{
   position?: Prisma.IntFilter<"Photo"> | number
   createdAt?: Prisma.DateTimeFilter<"Photo"> | Date | string
   gallery?: Prisma.XOR<Prisma.GalleryScalarRelationFilter, Prisma.GalleryWhereInput>
+  comments?: Prisma.CommentListRelationFilter
+  selections?: Prisma.SelectionListRelationFilter
 }, "id" | "storageKey">
 
 export type PhotoOrderByWithAggregationInput = {
@@ -283,6 +289,8 @@ export type PhotoCreateInput = {
   position: number
   createdAt?: Date | string
   gallery: Prisma.GalleryCreateNestedOneWithoutPhotosInput
+  comments?: Prisma.CommentCreateNestedManyWithoutPhotoInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutPhotoInput
 }
 
 export type PhotoUncheckedCreateInput = {
@@ -292,6 +300,8 @@ export type PhotoUncheckedCreateInput = {
   filename: string
   position: number
   createdAt?: Date | string
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPhotoInput
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutPhotoInput
 }
 
 export type PhotoUpdateInput = {
@@ -301,6 +311,8 @@ export type PhotoUpdateInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gallery?: Prisma.GalleryUpdateOneRequiredWithoutPhotosNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutPhotoNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutPhotoNestedInput
 }
 
 export type PhotoUncheckedUpdateInput = {
@@ -310,6 +322,8 @@ export type PhotoUncheckedUpdateInput = {
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutPhotoNestedInput
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutPhotoNestedInput
 }
 
 export type PhotoCreateManyInput = {
@@ -383,6 +397,11 @@ export type PhotoSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type PhotoScalarRelationFilter = {
+  is?: Prisma.PhotoWhereInput
+  isNot?: Prisma.PhotoWhereInput
+}
+
 export type PhotoCreateNestedManyWithoutGalleryInput = {
   create?: Prisma.XOR<Prisma.PhotoCreateWithoutGalleryInput, Prisma.PhotoUncheckedCreateWithoutGalleryInput> | Prisma.PhotoCreateWithoutGalleryInput[] | Prisma.PhotoUncheckedCreateWithoutGalleryInput[]
   connectOrCreate?: Prisma.PhotoCreateOrConnectWithoutGalleryInput | Prisma.PhotoCreateOrConnectWithoutGalleryInput[]
@@ -433,12 +452,42 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type PhotoCreateNestedOneWithoutCommentsInput = {
+  create?: Prisma.XOR<Prisma.PhotoCreateWithoutCommentsInput, Prisma.PhotoUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.PhotoCreateOrConnectWithoutCommentsInput
+  connect?: Prisma.PhotoWhereUniqueInput
+}
+
+export type PhotoUpdateOneRequiredWithoutCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.PhotoCreateWithoutCommentsInput, Prisma.PhotoUncheckedCreateWithoutCommentsInput>
+  connectOrCreate?: Prisma.PhotoCreateOrConnectWithoutCommentsInput
+  upsert?: Prisma.PhotoUpsertWithoutCommentsInput
+  connect?: Prisma.PhotoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PhotoUpdateToOneWithWhereWithoutCommentsInput, Prisma.PhotoUpdateWithoutCommentsInput>, Prisma.PhotoUncheckedUpdateWithoutCommentsInput>
+}
+
+export type PhotoCreateNestedOneWithoutSelectionsInput = {
+  create?: Prisma.XOR<Prisma.PhotoCreateWithoutSelectionsInput, Prisma.PhotoUncheckedCreateWithoutSelectionsInput>
+  connectOrCreate?: Prisma.PhotoCreateOrConnectWithoutSelectionsInput
+  connect?: Prisma.PhotoWhereUniqueInput
+}
+
+export type PhotoUpdateOneRequiredWithoutSelectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.PhotoCreateWithoutSelectionsInput, Prisma.PhotoUncheckedCreateWithoutSelectionsInput>
+  connectOrCreate?: Prisma.PhotoCreateOrConnectWithoutSelectionsInput
+  upsert?: Prisma.PhotoUpsertWithoutSelectionsInput
+  connect?: Prisma.PhotoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PhotoUpdateToOneWithWhereWithoutSelectionsInput, Prisma.PhotoUpdateWithoutSelectionsInput>, Prisma.PhotoUncheckedUpdateWithoutSelectionsInput>
+}
+
 export type PhotoCreateWithoutGalleryInput = {
   id?: string
   storageKey: string
   filename: string
   position: number
   createdAt?: Date | string
+  comments?: Prisma.CommentCreateNestedManyWithoutPhotoInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutPhotoInput
 }
 
 export type PhotoUncheckedCreateWithoutGalleryInput = {
@@ -447,6 +496,8 @@ export type PhotoUncheckedCreateWithoutGalleryInput = {
   filename: string
   position: number
   createdAt?: Date | string
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPhotoInput
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutPhotoInput
 }
 
 export type PhotoCreateOrConnectWithoutGalleryInput = {
@@ -487,6 +538,118 @@ export type PhotoScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Photo"> | Date | string
 }
 
+export type PhotoCreateWithoutCommentsInput = {
+  id?: string
+  storageKey: string
+  filename: string
+  position: number
+  createdAt?: Date | string
+  gallery: Prisma.GalleryCreateNestedOneWithoutPhotosInput
+  selections?: Prisma.SelectionCreateNestedManyWithoutPhotoInput
+}
+
+export type PhotoUncheckedCreateWithoutCommentsInput = {
+  id?: string
+  galleryId: string
+  storageKey: string
+  filename: string
+  position: number
+  createdAt?: Date | string
+  selections?: Prisma.SelectionUncheckedCreateNestedManyWithoutPhotoInput
+}
+
+export type PhotoCreateOrConnectWithoutCommentsInput = {
+  where: Prisma.PhotoWhereUniqueInput
+  create: Prisma.XOR<Prisma.PhotoCreateWithoutCommentsInput, Prisma.PhotoUncheckedCreateWithoutCommentsInput>
+}
+
+export type PhotoUpsertWithoutCommentsInput = {
+  update: Prisma.XOR<Prisma.PhotoUpdateWithoutCommentsInput, Prisma.PhotoUncheckedUpdateWithoutCommentsInput>
+  create: Prisma.XOR<Prisma.PhotoCreateWithoutCommentsInput, Prisma.PhotoUncheckedCreateWithoutCommentsInput>
+  where?: Prisma.PhotoWhereInput
+}
+
+export type PhotoUpdateToOneWithWhereWithoutCommentsInput = {
+  where?: Prisma.PhotoWhereInput
+  data: Prisma.XOR<Prisma.PhotoUpdateWithoutCommentsInput, Prisma.PhotoUncheckedUpdateWithoutCommentsInput>
+}
+
+export type PhotoUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gallery?: Prisma.GalleryUpdateOneRequiredWithoutPhotosNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutPhotoNestedInput
+}
+
+export type PhotoUncheckedUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryId?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutPhotoNestedInput
+}
+
+export type PhotoCreateWithoutSelectionsInput = {
+  id?: string
+  storageKey: string
+  filename: string
+  position: number
+  createdAt?: Date | string
+  gallery: Prisma.GalleryCreateNestedOneWithoutPhotosInput
+  comments?: Prisma.CommentCreateNestedManyWithoutPhotoInput
+}
+
+export type PhotoUncheckedCreateWithoutSelectionsInput = {
+  id?: string
+  galleryId: string
+  storageKey: string
+  filename: string
+  position: number
+  createdAt?: Date | string
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPhotoInput
+}
+
+export type PhotoCreateOrConnectWithoutSelectionsInput = {
+  where: Prisma.PhotoWhereUniqueInput
+  create: Prisma.XOR<Prisma.PhotoCreateWithoutSelectionsInput, Prisma.PhotoUncheckedCreateWithoutSelectionsInput>
+}
+
+export type PhotoUpsertWithoutSelectionsInput = {
+  update: Prisma.XOR<Prisma.PhotoUpdateWithoutSelectionsInput, Prisma.PhotoUncheckedUpdateWithoutSelectionsInput>
+  create: Prisma.XOR<Prisma.PhotoCreateWithoutSelectionsInput, Prisma.PhotoUncheckedCreateWithoutSelectionsInput>
+  where?: Prisma.PhotoWhereInput
+}
+
+export type PhotoUpdateToOneWithWhereWithoutSelectionsInput = {
+  where?: Prisma.PhotoWhereInput
+  data: Prisma.XOR<Prisma.PhotoUpdateWithoutSelectionsInput, Prisma.PhotoUncheckedUpdateWithoutSelectionsInput>
+}
+
+export type PhotoUpdateWithoutSelectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gallery?: Prisma.GalleryUpdateOneRequiredWithoutPhotosNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutPhotoNestedInput
+}
+
+export type PhotoUncheckedUpdateWithoutSelectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryId?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  filename?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutPhotoNestedInput
+}
+
 export type PhotoCreateManyGalleryInput = {
   id?: string
   storageKey: string
@@ -501,6 +664,8 @@ export type PhotoUpdateWithoutGalleryInput = {
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.CommentUpdateManyWithoutPhotoNestedInput
+  selections?: Prisma.SelectionUpdateManyWithoutPhotoNestedInput
 }
 
 export type PhotoUncheckedUpdateWithoutGalleryInput = {
@@ -509,6 +674,8 @@ export type PhotoUncheckedUpdateWithoutGalleryInput = {
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutPhotoNestedInput
+  selections?: Prisma.SelectionUncheckedUpdateManyWithoutPhotoNestedInput
 }
 
 export type PhotoUncheckedUpdateManyWithoutGalleryInput = {
@@ -520,6 +687,44 @@ export type PhotoUncheckedUpdateManyWithoutGalleryInput = {
 }
 
 
+/**
+ * Count Type PhotoCountOutputType
+ */
+
+export type PhotoCountOutputType = {
+  comments: number
+  selections: number
+}
+
+export type PhotoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  comments?: boolean | PhotoCountOutputTypeCountCommentsArgs
+  selections?: boolean | PhotoCountOutputTypeCountSelectionsArgs
+}
+
+/**
+ * PhotoCountOutputType without action
+ */
+export type PhotoCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PhotoCountOutputType
+   */
+  select?: Prisma.PhotoCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PhotoCountOutputType without action
+ */
+export type PhotoCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommentWhereInput
+}
+
+/**
+ * PhotoCountOutputType without action
+ */
+export type PhotoCountOutputTypeCountSelectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SelectionWhereInput
+}
+
 
 export type PhotoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -529,6 +734,9 @@ export type PhotoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   position?: boolean
   createdAt?: boolean
   gallery?: boolean | Prisma.GalleryDefaultArgs<ExtArgs>
+  comments?: boolean | Prisma.Photo$commentsArgs<ExtArgs>
+  selections?: boolean | Prisma.Photo$selectionsArgs<ExtArgs>
+  _count?: boolean | Prisma.PhotoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["photo"]>
 
 export type PhotoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -563,6 +771,9 @@ export type PhotoSelectScalar = {
 export type PhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "galleryId" | "storageKey" | "filename" | "position" | "createdAt", ExtArgs["result"]["photo"]>
 export type PhotoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   gallery?: boolean | Prisma.GalleryDefaultArgs<ExtArgs>
+  comments?: boolean | Prisma.Photo$commentsArgs<ExtArgs>
+  selections?: boolean | Prisma.Photo$selectionsArgs<ExtArgs>
+  _count?: boolean | Prisma.PhotoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PhotoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   gallery?: boolean | Prisma.GalleryDefaultArgs<ExtArgs>
@@ -575,6 +786,8 @@ export type $PhotoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Photo"
   objects: {
     gallery: Prisma.$GalleryPayload<ExtArgs>
+    comments: Prisma.$CommentPayload<ExtArgs>[]
+    selections: Prisma.$SelectionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -978,6 +1191,8 @@ readonly fields: PhotoFieldRefs;
 export interface Prisma__PhotoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   gallery<T extends Prisma.GalleryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GalleryDefaultArgs<ExtArgs>>): Prisma.Prisma__GalleryClient<runtime.Types.Result.GetResult<Prisma.$GalleryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  comments<T extends Prisma.Photo$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Photo$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  selections<T extends Prisma.Photo$selectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Photo$selectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SelectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1411,6 +1626,54 @@ export type PhotoDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Photos to delete.
    */
   limit?: number
+}
+
+/**
+ * Photo.comments
+ */
+export type Photo$commentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Comment
+   */
+  select?: Prisma.CommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Comment
+   */
+  omit?: Prisma.CommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommentInclude<ExtArgs> | null
+  where?: Prisma.CommentWhereInput
+  orderBy?: Prisma.CommentOrderByWithRelationInput | Prisma.CommentOrderByWithRelationInput[]
+  cursor?: Prisma.CommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommentScalarFieldEnum | Prisma.CommentScalarFieldEnum[]
+}
+
+/**
+ * Photo.selections
+ */
+export type Photo$selectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Selection
+   */
+  select?: Prisma.SelectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Selection
+   */
+  omit?: Prisma.SelectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SelectionInclude<ExtArgs> | null
+  where?: Prisma.SelectionWhereInput
+  orderBy?: Prisma.SelectionOrderByWithRelationInput | Prisma.SelectionOrderByWithRelationInput[]
+  cursor?: Prisma.SelectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SelectionScalarFieldEnum | Prisma.SelectionScalarFieldEnum[]
 }
 
 /**
